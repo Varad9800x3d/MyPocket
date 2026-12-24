@@ -1,0 +1,4 @@
+*.exe
+mypocket
+data.json*
+mypocket-backup-*.json
