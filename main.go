@@ -257,6 +257,7 @@ func main() {
 	})
 	mux.HandleFunc("/alive", handleAlive)
 	mux.HandleFunc("/api/data", func(w http.ResponseWriter, r *http.Request) { handleData(w, r, origin) })
+	mux.HandleFunc("/api/price", func(w http.ResponseWriter, r *http.Request) { handlePrice(w, r, origin) })
 
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Host != host { // blocks other websites from reaching this program
