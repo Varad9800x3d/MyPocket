@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- a coin tucked into a jeans pocket -->
+  <circle cx="160" cy="84" r="70" fill="#ffc23d" stroke="#c4850a" stroke-width="10"/>
+  <circle cx="160" cy="84" r="46" fill="none" stroke="#c4850a" stroke-width="9"/>
+  <path d="M102 76a60 60 0 0 1 36-48" fill="none" stroke="#fff0bd" stroke-width="10" stroke-linecap="round"/>
+  <path d="M20 104q0-14 14-14h188q14 0 14 14v74q0 13-11 19l-86 48q-11 6-22 0l-86-48q-11-6-11-19z" fill="#1f6fca"/>
+  <path d="M20 104q0-14 14-14h188q14 0 14 14v22H20z" fill="#14528f"/>
+  <path d="M41 146v32l87 49 87-49v-32" fill="none" stroke="#ffd47a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="17 15"/>
+  <path d="M42 108h172" fill="none" stroke="#ffd47a" stroke-width="7" stroke-linecap="round" stroke-dasharray="16 15.2"/>
+</svg>

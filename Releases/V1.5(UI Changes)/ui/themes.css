@@ -1,0 +1,126 @@
+/* Pictures, the Settings page and the themes.
+   A theme is chosen by data-theme on <html>: default, list, blocks or loot.
+   The art is all drawn here; there are no image or font files. */
+
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- pictures ---------- */
+.thumb{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--hover);color:var(--muted);font-weight:700}
+button.thumb{cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item-cell{display:flex;align-items:center;gap:10px}
+@media (max-width:600px){.item-cell{gap:6px}.item-cell .thumb{width:32px;height:32px}}
+.pic-drop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.pic-drop.over{border-color:var(--accent);background:var(--hover)}
+.pic-drop .thumb{width:72px;height:72px}
+.pic-drop .note{flex-basis:100%}
+#photo{width:min(720px,94vw);text-align:center}
+#photo img{max-width:100%;max-height:68vh;border-radius:8px}
+#photo p{margin:8px 0 14px;overflow-wrap:anywhere}
+
+/* ---------- Settings page ---------- */
+#settings h3{font-size:14px;margin:6px 0 10px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.theme-card{display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.theme-card:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.theme-card:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.theme-card input{position:absolute;opacity:0;width:1px;height:1px}
+.theme-card b::after{content:""}
+.theme-card:has(input:checked) b::after{content:" (in use)";font-weight:400}
+.swatch{height:96px;border-radius:8px;display:grid;gap:6px;padding:10px;overflow:hidden}
+.swatch i{display:block}
+.sw-default{background:#f4f5f7;grid-template-rows:repeat(4,1fr)}
+.sw-default i{background:#fff;border:1px solid #d9dce2;border-radius:3px}
+.sw-default i:first-child{background:#1c6ac4;border-color:#1c6ac4;width:45%}
+.sw-list{background:#fff;border:1px solid #d9dce2;grid-template-rows:repeat(3,1fr)}
+.sw-list i{border-bottom:1px solid #d9dce2;background:linear-gradient(#8f98a8,#8f98a8) 0 50%/16px 16px no-repeat,linear-gradient(#c9ced8,#c9ced8) 26px 50%/55% 6px no-repeat}
+.sw-blocks{background:#2a1f16;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr)}
+.sw-blocks i{background:#3d2e1e;border:3px solid;border-color:#1a120a #a1825a #a1825a #1a120a}
+.sw-blocks i:nth-child(1){background:#6f9c3d}.sw-blocks i:nth-child(2){background:#b58a52}.sw-blocks i:nth-child(4){background:#8d8f96}
+.sw-loot{background:linear-gradient(160deg,#3a2390,#0d0a24);grid-template-columns:repeat(4,1fr)}
+.sw-loot i{border-radius:5px;border:2px solid var(--t);background:linear-gradient(transparent 62%,var(--t) 62%)}
+
+/* ---------- List theme ---------- */
+[data-theme="list"] main{max-width:760px}
+[data-theme="list"] .card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0}
+[data-theme="list"] .lower{grid-template-columns:1fr}
+[data-theme="list"] .stats{gap:0 16px}
+[data-theme="list"] .value{font-size:24px}
+@media (min-width:521px){[data-theme="list"] .stats{grid-template-columns:1.4fr 1fr 1fr}}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows .what{flex:1;min-width:150px;overflow-wrap:anywhere}
+.rows .total{font-weight:650;font-variant-numeric:tabular-nums;font-size:17px}
+.rows .acts{display:flex;gap:2px;flex-basis:100%;padding-left:56px}
+.rows .acts button{border-color:transparent;background:transparent;color:var(--accent)}
+.rows .acts button.danger{color:var(--bad)}
+.sum{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+
+/* ---------- shared by the two grid themes ---------- */
+.bag{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:6px;align-content:start}
+.detail{overflow-wrap:anywhere;position:sticky;top:10px}
+.detail .big{width:100%;height:auto;aspect-ratio:4/3;font-size:44px;margin-bottom:10px}
+.detail .big img{object-fit:contain}
+.detail h3{margin:0 0 4px;font-size:18px}
+.detail p{margin:4px 0}
+.detail .row{margin-top:10px}
+@media (max-width:820px){.bag{grid-template-columns:1fr}.detail{position:static}}
+
+/* ---------- Blocks theme: a wooden chest of square slots ---------- */
+[data-theme="blocks"]{color-scheme:dark;--bg:#2a1f16;--card:#6e5436;--text:#fbf1d6;--muted:#e6d6b0;--line:#4a3622;--hover:#5d462c;
+  --accent:#ffd35c;--accent-text:#241a0e;--good:#d2f7a8;--bad:#ffc9bb;--s1:#d2f7a8;--s2:#ffd35c}
+[data-theme="blocks"] body{font-family:"Cascadia Mono",Consolas,"DejaVu Sans Mono",ui-monospace,monospace;font-size:14px;
+  background:radial-gradient(#3b2c1f 2px,transparent 2.5px) 0 0/18px 18px,radial-gradient(#1f160f 2px,transparent 2.5px) 9px 11px/26px 22px,var(--bg)}
+[data-theme="blocks"] h1,[data-theme="blocks"] .value{text-shadow:3px 3px 0 #1a120a}
+[data-theme="blocks"] .card,[data-theme="blocks"] dialog{border-radius:0;border:4px solid;border-color:#a98a60 #2f2114 #2f2114 #a98a60;
+  background:repeating-linear-gradient(transparent 0 34px,rgb(0 0 0/.14) 34px 37px),var(--card)}
+[data-theme="blocks"] button,[data-theme="blocks"] select,[data-theme="blocks"] input{border-radius:0;border:2px solid;
+  border-color:#b6946a #2f2114 #2f2114 #b6946a;background:#7d5f3d}
+[data-theme="blocks"] input{background:#3d2e1e;border-color:#1a120a #a1825a #a1825a #1a120a}
+[data-theme="blocks"] input::placeholder{color:#cbb891}
+[data-theme="blocks"] button:hover:not(:disabled){background:#8a6a45}
+[data-theme="blocks"] button.primary,[data-theme="blocks"] button.primary:hover{background:#467b26;border-color:#8cc45e #23420f #23420f #8cc45e;color:#fff;filter:none}
+[data-theme="blocks"] button.primary:hover{background:#508c2c}
+[data-theme="blocks"] .market a,[data-theme="blocks"] .found a{color:var(--accent)}
+[data-theme="blocks"] .market,[data-theme="blocks"] #tip,[data-theme="blocks"] #banner,[data-theme="blocks"] .theme-card,
+[data-theme="blocks"] .thumb,[data-theme="blocks"] .pic-drop{border-radius:0}
+[data-theme="blocks"] .tiles{gap:4px;padding:8px;background:#5a432b;border:3px solid;border-color:#2f2114 #a98a60 #a98a60 #2f2114}
+[data-theme="blocks"] .slot,[data-theme="blocks"] .slot:hover:not(:disabled){position:relative;aspect-ratio:1;min-width:0;padding:3px;display:grid;place-items:center;
+  overflow:hidden;background:#3d2e1e;border:3px solid;border-color:#1a120a #a1825a #a1825a #1a120a}
+[data-theme="blocks"] button.slot:hover:not(:disabled){background:#55412a}
+[data-theme="blocks"] .slot[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:-1px;background:#55412a}
+[data-theme="blocks"] .slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;padding:3px}
+[data-theme="blocks"] .slot .label-name{font-size:11px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+[data-theme="blocks"] .slot .count{position:absolute;right:3px;bottom:1px;font-weight:700;font-size:15px;text-shadow:2px 2px 0 #000,0 0 3px #000}
+[data-theme="blocks"] .slot.add{font-size:26px;color:var(--muted)}
+
+/* ---------- Loot theme: value-graded cards on a night sky ---------- */
+[data-theme="loot"]{color-scheme:dark;--bg:#140f33;--card:#241a55;--text:#f6f4ff;--muted:#c9c2f2;--line:#4a3b96;--hover:#33267a;
+  --accent:#ffd23f;--accent-text:#1a1240;--good:#7dffbb;--bad:#ffabc3;--s1:#35e0ff;--s2:#ff6fb5}
+[data-theme="loot"] body{font-family:"Bahnschrift","Segoe UI",system-ui,sans-serif;min-height:100vh;
+  background:repeating-linear-gradient(115deg,rgb(255 255 255/.025) 0 40px,transparent 40px 110px),linear-gradient(160deg,#321f86,#140f33 45%,#0d0a24) fixed}
+[data-theme="loot"] h1,[data-theme="loot"] h2,[data-theme="loot"] .value,[data-theme="loot"] .detail h3{
+  font-family:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;font-stretch:condensed;font-style:italic;font-weight:800;letter-spacing:.01em}
+[data-theme="loot"] h1{font-size:30px}
+[data-theme="loot"] h2{font-size:21px}
+[data-theme="loot"] .card{background:rgb(36 26 85/.88);border-radius:6px 22px 6px 22px}
+[data-theme="loot"] dialog{border-radius:6px 22px 6px 22px}
+[data-theme="loot"] button,[data-theme="loot"] select,[data-theme="loot"] input{border-radius:4px}
+[data-theme="loot"] button.primary{font-weight:700;box-shadow:0 3px 0 #a97d00}
+[data-theme="loot"] .market a,[data-theme="loot"] .found a{color:#7fe9ff}
+[data-theme="loot"] .tiles{gap:12px;padding:3px}
+[data-theme="loot"] .loot,[data-theme="loot"] .loot:hover:not(:disabled){display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;text-align:left;
+  border:2px solid var(--tier);border-radius:8px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tier) 45%,#1b1444),#1b1444 70%);transition:transform .12s}
+[data-theme="loot"] button.loot:hover:not(:disabled){transform:translateY(-3px)}
+[data-theme="loot"] .loot[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--tier),0 0 22px var(--tier)}
+[data-theme="loot"] .loot .art{width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:42px;font-weight:800;font-style:italic;color:#fff;overflow:hidden}
+[data-theme="loot"] .loot img{width:100%;height:100%;object-fit:cover}
+[data-theme="loot"] .loot .band{background:var(--tier);color:#100b2b;padding:5px 8px 6px;line-height:1.25;width:100%;flex:1}
+[data-theme="loot"] .loot .band b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme="loot"] .loot .band small{display:block;font-size:12px}
+[data-theme="loot"] .loot.add{border:2px dashed var(--line);background:transparent;align-items:center;justify-content:center;text-align:center;min-height:150px;color:var(--muted)}
+[data-theme="loot"] .tier{display:inline-block;padding:1px 8px;border-radius:3px;background:var(--tier);color:#100b2b;font-weight:700;font-size:12px}
+@media (prefers-reduced-motion:reduce){[data-theme="loot"] .loot{transition:none !important}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- the same picture without stitching, for 16 to 24 pixels -->
+  <circle cx="10" cy="5" r="4.5" fill="#ffc23d" stroke="#b97d08"/>
+  <path d="M1 7q0-1 1-1h12q1 0 1 1v4l-7 4.5L1 11z" fill="#1f6fca"/>
+  <path d="M1 7q0-1 1-1h12q1 0 1 1v1H1z" fill="#14528f"/>
+</svg>
